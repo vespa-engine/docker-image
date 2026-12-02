@@ -47,7 +47,7 @@ RUN groupadd -g 1000 vespa && \
 RUN  --mount=type=bind,target=/files,source=.,ro \
     dnf -y upgrade && \
     if [[ -d /files/rpms ]]; then echo -e "[vespa-rpms-local]\nname=Local Vespa RPMs\nbaseurl=file:///files/rpms/\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/vespa-rpms-local.repo; fi && \
-    dnf -y install vespa-$VESPA_VERSION && \
+    dnf -y install --nobest vespa-$VESPA_VERSION && \
     dnf clean all && \
     rm -f /etc/yum.repos.d/vespa-rpms-local.repo && \
     rm -rf /var/cache/dnf
